@@ -1,12 +1,15 @@
 from flask import Flask, jsonify
+
 import os
 import socket
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def index():
     return "<h1>GitHub Cloud Lab</h1><p>Running in Docker inside a Codespace!</p>"
+
 
 @app.route("/info")
 def info():
@@ -16,9 +19,11 @@ def info():
         "message": "Hello from a container"
     })
 
+
 @app.route("/health")
 def health():
     return jsonify({"status": "ok"})
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
